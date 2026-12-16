@@ -1,126 +1,174 @@
 <!doctype html>
-<html lang="pt-br">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="index.css" />
-    <title>Strallo</title>
-    <meta
-      name="description"
-      content="Um app educacional open-source que acaba com o caos, centraliza prazos e devolve o tempo de estudar"
-    />
-    <link
-      rel="shortcut icon"
-      href="assets/icons/favicon/logo-favicon.ico"
-      type="image/x-icon"
-    />
-  </head>
+<html lang="pt-BR">
 
-  <body>
-    <p style="color: white; text-align: center">
-      A ferramenta está em fase de desenvolvimento (alpha)
-    </p>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Strallo é um app livre e gratuito para organizar estudos, tarefas e compromissos com mais leveza." />
+  <link rel="stylesheet" href="index.css" />
+  <link rel="shortcut icon" href="assets/icons/favicon/logo-favicon.ico" type="image/x-icon" />
+  <title>Strallo — organize seu dia com mais leveza</title>
+</head>
 
-    <header>
-      <nav>
-        <div class="navbar">
-          <div class="logo">
-            <abbr title="Strallo"
-              ><img src="assets/icons/logo/logo.png" alt="Logo da Strallo"
-            /></abbr>
+<body>
+  <div class="alpha-banner"><span class="status-dot" aria-hidden="true"></span> O Strallo está em desenvolvimento —
+    acompanhe a evolução do projeto</div>
+
+  <header class="site-header">
+    <nav class="navbar" aria-label="Navegação principal">
+      <a class="brand" href="#inicio" aria-label="Strallo, início"><img src="assets/icons/logo/logo.png"
+          alt="" /><span>Strallo</span></a>
+      <div class="nav-links"><a href="#recursos">Recursos</a><a href="#proposta">A proposta</a><a
+          href="https://github.com/DeByel/Strallo" target="_blank" rel="noreferrer">GitHub</a></div>
+      <a class="nav-cta" href="#recursos">Conheça o Strallo <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="hero section-shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span>✦</span> Organização que acompanha sua rotina</p>
+        <h1 id="hero-title">Seu dia mais leve. <em>Seu foco mais perto.</em></h1>
+        <p class="hero-text">O Strallo reúne agenda, listas e tarefas em um só lugar para você organizar estudos
+          pessoais e acadêmicos sem depender da memória o tempo todo.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#recursos">Explorar recursos <span
+              aria-hidden="true">→</span></a><a class="button button-secondary" href="https://github.com/DeByel/Strallo"
+            target="_blank" rel="noreferrer">Ver no GitHub <span aria-hidden="true">↗</span></a></div>
+        <div class="hero-meta" aria-label="Características do Strallo"><span><b>100%</b> livre e gratuito</span><span
+            class="meta-divider" aria-hidden="true"></span><span><b>Web</b> hoje, Android em breve</span></div>
+      </div>
+
+      <div class="hero-visual" aria-label="Prévia da organização de um dia no Strallo">
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+        <div class="app-window">
+          <div class="window-topbar">
+            <div class="window-brand"><span class="mini-logo">S</span> Meu dia</div><span class="window-date">terça, 14
+              mai</span>
           </div>
-          <ul class="nav">
-            <li>
-              <a
-                href="https://www.instagram.com/de.byel/"
-                class="button-nav"
-                target="_blank"
-                >Social</a
-              >
-            </li>
-            <li>
-              <a
-                href="https://github.com/DeByel/Strallo"
-                class="button-nav"
-                target="_blank"
-                >Github</a
-              >
-            </li>
-          </ul>
-          <!-- <div class="profile">
-            <img src="assets/icons/ui/account_circle_30dp.png" alt="Profile" />
-          </div> -->
-        </div>
-      </nav>
-    </header>
-
-    <main>
-      <div class="main-section-container">
-        <section class="main-section">
-          <div class="content-main-section">
-            <h1 class="title-main-section">Strallo</h1>
-            <div class="subtitle-main-section">
-              <p>
-                Organiza suas tarefas, quebra trabalhos complexos em passos
-                simples e lembra você de cada data importante no celular. Tudo
-                em um app <em><strong>open-source</strong></em
-                >, leve e gratuito.
-              </p>
-              <div class="buttons-content-main-section">
-                <abbr title="Versão Web"
-                  ><a href="#" class="button-start-main-section"
-                    >Comece Agora</a
-                  ></abbr
-                >
-
-                <!-- <abbr title="Versão Desktop"
-                  ><a href="#" class="button-download-main-section"
-                    >Download</a
-                  ></abbr -->
-
-                <div class="downloads-support-icons-main-section">
-                  <div class="icons-support-main-section">
-                    <abbr title="Android support"
-                      ><img
-                        class="devices"
-                        src="assets/icons/ui/mobile.png"
-                        alt="android support"
-                    /></abbr>
-                    <abbr title="Linux desktop support"
-                      ><img
-                        class="devices"
-                        src="assets/icons/ui/desktop.png"
-                        alt="linux support"
-                    /></abbr>
-                    <!-- <abbr title="Windows support"
-                      ><img
-                        src="assets/icons/ui/windows.png"
-                        alt="windows support"
-                    /></abbr> -->
-                  </div>
-                </div>
-              </div>
+          <div class="window-content">
+            <div class="window-heading">
+              <div><span class="muted-label">BOM DIA, GABRIEL</span>
+                <h2>O que precisa acontecer hoje?</h2>
+              </div><span class="progress-ring">72%</span>
+            </div>
+            <div class="today-card today-card-highlight"><span class="task-check checked">✓</span>
+              <div><strong>Revisar anotações</strong><small>Estudos · concluída</small></div><span
+                class="task-time">08:30</span>
+            </div>
+            <div class="today-card"><span class="task-check"></span>
+              <div><strong>Trabalho de História</strong><small>Entrega amanhã · prioridade alta</small></div><span
+                class="task-time">14:00</span>
+            </div>
+            <div class="today-card"><span class="task-check"></span>
+              <div><strong>Organizar lista da semana</strong><small>Pessoal · lembrete ativo</small></div><span
+                class="task-time">18:00</span>
+            </div>
+            <div class="smart-reminder"><span>⌁</span>
+              <div><strong>Você está no ritmo</strong><small>O próximo lembrete chega às 14:00.</small></div>
             </div>
           </div>
-          <div class="background-main-section"></div>
-        </section>
+        </div>
+        <div class="floating-note"><span>✦</span> nada fica para trás</div>
       </div>
-      <section>
-        <img src="" alt="" />
-      </section>
+    </section>
 
-      <!-- <section class="section-apresetation">
-        <img src="" alt="" />
-        <p>
-          Chega de descobrir problemas só no final do bimestre. Acompanhe a
-          rotina da sua escola em tempo real, garanta que os registros sejam
-          feitos e mantenha a equipe alinhada sem estresse.
+    <section class="trust-strip" aria-label="Princípios do projeto">
+      <div class="section-shell trust-items"><span><i>01</i> Feito para estudantes reais</span><span><i>02</i>
+          Privacidade e transparência</span><span><i>03</i> Simplicidade antes de excesso</span></div>
+    </section>
+
+    <section class="intro section-shell" id="proposta" aria-labelledby="proposal-title">
+      <div class="section-kicker">A proposta</div>
+      <div class="intro-grid">
+        <h2 id="proposal-title">Organização não deveria virar mais uma tarefa.</h2>
+        <div class="intro-copy">
+          <p>Para quem estuda, lembrar de prazos, trabalhos e pequenas obrigações pode consumir energia demais. O
+            Strallo foi pensado para tirar esse peso da cabeça e transformar uma rotina confusa em próximos passos
+            claros.</p>
+          <p>Ele é leve, acessível e construído de forma aberta: uma ferramenta para uso pessoal e acadêmico, sem
+            barreiras e sem cobrar para você se organizar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="features section-shell" id="recursos" aria-labelledby="features-title">
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">O que vem por aí</div>
+          <h2 id="features-title">Tudo para deixar o dia mais fácil de lembrar.</h2>
+        </div>
+        <p>Uma base simples para cuidar do que importa, sem transformar sua vida em um painel complicado.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card feature-card-large">
+          <div>
+            <div class="feature-icon orange-icon">◷</div>
+            <h3>Agenda que dá visão do todo</h3>
+            <p>Visualize compromissos, provas, entregas e blocos de estudo antes que eles se acumulem.</p>
+          </div>
+          <div class="mini-calendar" aria-hidden="true"><span class="calendar-month">MAIO 2026</span><b>12</b><b
+              class="active-day">14</b><b>16</b><b>19</b><b>22</b></div>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon purple-icon">✓</div>
+          <h3>Tarefas em passos simples</h3>
+          <p>Quebre trabalhos grandes em ações pequenas e saiba sempre qual é o próximo passo.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon blue-icon">≡</div>
+          <h3>Listas para tudo que importa</h3>
+          <p>Capture ideias, leituras e pendências em listas rápidas que não deixam nada escapar.</p>
+        </article>
+        <article class="feature-card feature-card-wide">
+          <div class="feature-icon green-icon">⌁</div>
+          <div>
+            <h3>Lembretes inteligentes, sem pressão</h3>
+            <p>Notificações no momento certo para apoiar quem costuma esquecer tarefas — sem criar mais uma fonte de
+              ansiedade.</p>
+          </div><span class="notification-pill">Lembrete ajustado para você <b>✓</b></span>
+        </article>
+      </div>
+    </section>
+
+    <section class="roadmap section-shell" aria-labelledby="roadmap-title">
+      <div class="roadmap-copy">
+        <div class="section-kicker">Agora e depois</div>
+        <h2 id="roadmap-title">Comece na web. Leve sua rotina com você.</h2>
+        <p>O Strallo está nascendo como uma experiência web focada em telas pequenas. O próximo passo é chegar ao
+          Android, mantendo a mesma proposta: organização livre, simples e acessível.</p>
+      </div>
+      <div class="roadmap-steps">
+        <div class="roadmap-step current"><span>01</span>
+          <div><strong>Versão web</strong><small>Em desenvolvimento agora</small></div>
+        </div>
+        <div class="roadmap-line"></div>
+        <div class="roadmap-step"><span>02</span>
+          <div><strong>Suporte Android</strong><small>Próxima etapa do projeto</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta section-shell" aria-labelledby="cta-title">
+      <div>
+        <div class="section-kicker">Uma rotina mais tranquila começa pequeno</div>
+        <h2 id="cta-title">Organize o próximo passo.</h2>
+        <p>O Strallo está sendo construído para ajudar você a lembrar do que importa e seguir em frente com mais leveza.
         </p>
-      </section> -->
-    </main>
+      </div><a class="button button-primary" href="https://github.com/DeByel/Strallo" target="_blank"
+        rel="noreferrer">Acompanhar no GitHub <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
 
-    <footer>
-      <p>© 2026 Strallo. Todos os direitos reservados.</p>
-    </footer>
-  </body>
+  <footer class="site-footer">
+    <div class="section-shell footer-inner"><a class="brand" href="#inicio" aria-label="Voltar ao início"><img
+          src="assets/icons/logo/logo.png" alt="" /><span>Strallo</span></a>
+      <p>Open-source, gratuito e feito para a vida real.</p><a href="https://www.instagram.com/de.byel/" target="_blank"
+        rel="noreferrer">Instagram ↗</a>
+    </div>
+    <p class="copyright">© 2026 Strallo. Feito para organizar, não para complicar.</p>
+  </footer>
+</body>
+
 </html>
