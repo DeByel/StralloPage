@@ -21,7 +21,7 @@
           alt="" /><span>Strallo</span></a>
       <div class="nav-links"><a href="#recursos">Recursos</a><a href="#proposta">A proposta</a><a
           href="https://github.com/DeByel/Strallo" target="_blank" rel="noreferrer">GitHub</a></div>
-      <a class="nav-cta" href="#recursos">Conheça o Strallo <span aria-hidden="true">↗</span></a>
+      <a class="nav-cta" href="#principios">Conheça o Strallo <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
 
@@ -32,7 +32,7 @@
         <h1 id="hero-title">Seu dia mais leve. <em>Seu foco mais perto.</em></h1>
         <p class="hero-text">O Strallo reúne agenda, listas e tarefas em um só lugar para você organizar estudos
           pessoais e acadêmicos sem depender da memória o tempo todo.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#recursos">Explorar recursos <span
+        <div class="hero-actions"><a class="button button-primary" href="#principios">Explorar recursos <span
               aria-hidden="true">→</span></a><a class="button button-secondary" href="https://github.com/DeByel/Strallo"
             target="_blank" rel="noreferrer">Ver no GitHub <span aria-hidden="true">↗</span></a></div>
         <div class="hero-meta" aria-label="Características do Strallo"><span><b>100%</b> livre e gratuito</span><span
@@ -74,7 +74,7 @@
       </div>
     </section>
 
-    <section class="trust-strip" aria-label="Princípios do projeto">
+    <section class="trust-strip" id="principios" aria-label="Princípios do projeto">
       <div class="section-shell trust-items"><span><i>01</i> Feito para estudantes reais</span><span><i>02</i>
           Privacidade e transparência</span><span><i>03</i> Simplicidade antes de excesso</span></div>
     </section>
@@ -169,6 +169,95 @@
     </div>
     <p class="copyright">© 2026 Strallo. Feito para organizar, não para complicar.</p>
   </footer>
+
+  <script>
+    (() => {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let rafId = null;
+      let cancelListeners = null;
+
+      function stopScroll() {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        document.documentElement.style.scrollBehavior = '';
+        if (cancelListeners) {
+          cancelListeners();
+          cancelListeners = null;
+        }
+      }
+
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener('click', (event) => {
+          const hash = link.getAttribute('href');
+          if (!hash || hash === '#') return;
+
+          const target = document.querySelector(hash);
+          if (!target) return;
+
+          event.preventDefault();
+          stopScroll();
+
+          const scrollMarginTop = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+          const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+          const targetY = Math.min(
+            maxScroll,
+            Math.max(0, target.getBoundingClientRect().top + window.scrollY - scrollMarginTop)
+          );
+
+          try {
+            history.pushState(null, '', hash);
+          } catch {
+            // Ignore history restrictions on local file:// URLs.
+          }
+
+          if (reducedMotion.matches) {
+            window.scrollTo({ top: targetY, behavior: 'auto' });
+            return;
+          }
+
+          const startY = window.scrollY;
+          const distance = targetY - startY;
+          if (Math.abs(distance) < 2) return;
+
+          const duration = Math.min(820, Math.max(460, Math.abs(distance) * 0.48));
+          const startTime = performance.now();
+
+          const onUserInterrupt = () => stopScroll();
+          window.addEventListener('wheel', onUserInterrupt, { passive: true, once: true });
+          window.addEventListener('touchstart', onUserInterrupt, { passive: true, once: true });
+
+          cancelListeners = () => {
+            window.removeEventListener('wheel', onUserInterrupt);
+            window.removeEventListener('touchstart', onUserInterrupt);
+          };
+
+          document.documentElement.style.scrollBehavior = 'auto';
+
+          function step(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(1, elapsed / duration);
+            const eased = easeInOutCubic(progress);
+
+            window.scrollTo(0, startY + distance * eased);
+
+            if (progress < 1) {
+              rafId = requestAnimationFrame(step);
+            } else {
+              stopScroll();
+            }
+          }
+
+          rafId = requestAnimationFrame(step);
+        });
+      });
+    })();
+  </script>
 </body>
 
 </html>

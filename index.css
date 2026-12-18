@@ -41,7 +41,12 @@ body {
     background: var(--bg);
     font-family: Inter, sans-serif;
     line-height: 1.5;
-    overflow-x: hidden
+    overflow-x: hidden;
+    overflow-x: clip
+}
+
+#inicio {
+    scroll-margin-top: 32px
 }
 
 a {
@@ -544,7 +549,8 @@ h1 em {
 
 .intro {
     padding-top: 140px;
-    padding-bottom: 140px
+    padding-bottom: 76px;
+    scroll-margin-top: -68px
 }
 
 .intro-grid {
@@ -579,6 +585,7 @@ h2 {
 }
 
 .features {
+    padding-top: 64px;
     padding-bottom: 145px
 }
 
@@ -946,7 +953,8 @@ h2 {
 
     .intro {
         padding-top: 95px;
-        padding-bottom: 95px
+        padding-bottom: 45px;
+        scroll-margin-top: -45px
     }
 
     .intro-grid,
@@ -964,6 +972,7 @@ h2 {
     }
 
     .features {
+        padding-top: 50px;
         padding-bottom: 95px
     }
 
