@@ -19,9 +19,8 @@
     <nav class="navbar" aria-label="Navegação principal">
       <a class="brand" href="#inicio" aria-label="Strallo, início"><img src="assets/icons/logo/logo.png"
           alt="" /><span>Strallo</span></a>
-      <div class="nav-links"><a href="#recursos">Recursos</a><a href="#proposta">A proposta</a><a
-          href="https://github.com/DeByel/Strallo" target="_blank" rel="noreferrer">GitHub</a></div>
-      <a class="nav-cta" href="#principios">Conheça o Strallo <span aria-hidden="true">↗</span></a>
+      <a class="nav-cta" href="https://github.com/DeByel/Strallo/releases/tag/v1.0.0-alpha" target="_blank"
+        rel="noreferrer">Download <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
 
@@ -106,7 +105,10 @@
           <div>
             <div class="feature-icon orange-icon">◷</div>
             <h3>Agenda que dá visão do todo</h3>
-            <p>Visualize compromissos, provas, entregas e blocos de estudo antes que eles se acumulem.</p>
+            <p>Pare de descobrir provas e prazos em cima da hora. Reúna aulas, entregas e blocos de estudo em uma linha
+              do tempo clara que mostra o que vem pela frente antes da correria começar.</p>
+            <p>Com a semana organizada em um só olhar, você decide quando estudar, quando descansar e recupera a
+              tranquilidade de estar no controle.</p>
           </div>
           <div class="mini-calendar" aria-hidden="true"><span class="calendar-month">MAIO 2026</span><b>12</b><b
               class="active-day">14</b><b>16</b><b>19</b><b>22</b></div>
@@ -114,19 +116,25 @@
         <article class="feature-card">
           <div class="feature-icon purple-icon">✓</div>
           <h3>Tarefas em passos simples</h3>
-          <p>Quebre trabalhos grandes em ações pequenas e saiba sempre qual é o próximo passo.</p>
+          <p>Projetos grandes travam quando parecem impossíveis de começar. Divida trabalhos extensos em etapas curtas,
+            defina prioridades reais e avance um pouco por dia sem sobrecarga.</p>
+          <p>Menos atrito para dar o primeiro passo, mais clareza sobre o que importa hoje — e a satisfação de ver tudo
+            sair do papel.</p>
         </article>
         <article class="feature-card">
           <div class="feature-icon blue-icon">≡</div>
           <h3>Listas para tudo que importa</h3>
-          <p>Capture ideias, leituras e pendências em listas rápidas que não deixam nada escapar.</p>
+          <p>Chega de perder ideias brilhantes, referências de estudo ou recados importantes em dezenas de anotações
+            soltas. Guarde leituras, links e pendências do dia a dia em listas rápidas sempre à mão.</p>
+          <p>Tire tudo da cabeça em segundos e libere foco mental para o que realmente exige sua atenção.</p>
         </article>
         <article class="feature-card feature-card-wide">
           <div class="feature-icon green-icon">⌁</div>
           <div>
             <h3>Lembretes inteligentes, sem pressão</h3>
-            <p>Notificações no momento certo para apoiar quem costuma esquecer tarefas — sem criar mais uma fonte de
-              ansiedade.</p>
+            <p>Esquecer uma entrega não deveria custar sua paz. Receba avisos na hora certa — pensados para quem se
+              distrai fácil ou acumula demandas — sem aquela enxurrada de alertas que só gera ansiedade.</p>
+            <p>O Strallo lembra por você com leveza, ajudando sua rotina a fluir no seu ritmo.</p>
           </div><span class="notification-pill">Lembrete ajustado para você <b>✓</b></span>
         </article>
       </div>
@@ -170,11 +178,57 @@
     <p class="copyright">© 2026 Strallo. Feito para organizar, não para complicar.</p>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
   <script>
     (() => {
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let lenis = null;
+      let lenisRafId = null;
       let rafId = null;
       let cancelListeners = null;
+
+      function startLenis() {
+        if (lenis || reducedMotion.matches || typeof Lenis !== 'function') return;
+
+        lenis = new Lenis({
+          duration: 1.15,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+          wheelMultiplier: 1
+        });
+
+        function raf(time) {
+          if (!lenis) return;
+          lenis.raf(time);
+          lenisRafId = requestAnimationFrame(raf);
+        }
+
+        lenisRafId = requestAnimationFrame(raf);
+      }
+
+      function stopLenis() {
+        if (lenisRafId !== null) {
+          cancelAnimationFrame(lenisRafId);
+          lenisRafId = null;
+        }
+        if (lenis) {
+          lenis.destroy();
+          lenis = null;
+        }
+      }
+
+      startLenis();
+
+      if (typeof reducedMotion.addEventListener === 'function') {
+        reducedMotion.addEventListener('change', (event) => {
+          if (event.matches) {
+            stopScroll();
+            stopLenis();
+          } else {
+            startLenis();
+          }
+        });
+      }
 
       function stopScroll() {
         if (rafId !== null) {
@@ -204,11 +258,6 @@
           stopScroll();
 
           const scrollMarginTop = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
-          const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-          const targetY = Math.min(
-            maxScroll,
-            Math.max(0, target.getBoundingClientRect().top + window.scrollY - scrollMarginTop)
-          );
 
           try {
             history.pushState(null, '', hash);
@@ -217,10 +266,28 @@
           }
 
           if (reducedMotion.matches) {
+            const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+            const targetY = Math.min(
+              maxScroll,
+              Math.max(0, target.getBoundingClientRect().top + window.scrollY - scrollMarginTop)
+            );
             window.scrollTo({ top: targetY, behavior: 'auto' });
             return;
           }
 
+          if (lenis) {
+            lenis.scrollTo(target, {
+              offset: -scrollMarginTop,
+              duration: 1.05
+            });
+            return;
+          }
+
+          const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+          const targetY = Math.min(
+            maxScroll,
+            Math.max(0, target.getBoundingClientRect().top + window.scrollY - scrollMarginTop)
+          );
           const startY = window.scrollY;
           const distance = targetY - startY;
           if (Math.abs(distance) < 2) return;
